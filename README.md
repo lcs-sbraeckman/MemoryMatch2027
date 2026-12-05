@@ -25,13 +25,10 @@ The first run takes a minute while Xcode builds the app. After that, the game op
 - If they do not match, they stay face up so that you can look at them. They turn back over when you click your next card.
 - A card that is face up cannot be clicked.
 - The game counts your moves.
-- A message under the moves says "Find every pair." It does not change yet.
+- A message under the moves says "Find every pair."
 - **Start Over** turns every card face down and sets the moves back to 0.
 
 ## What the game does not do yet
-
-- The game does not show how many cards are matched.
-- The game never says that it is over. When you find the last pair, nothing happens.
 - The cards are never shuffled. Each animal is in the same place every game, so the game is easy once you know where they are.
 - There is no best score.
 
@@ -43,8 +40,8 @@ The code is in four files, listed on the left in Xcode.
   - `cards` is a list of `Card`.
   - `moves` is an `Int`.
   - `message` is a `String`. The screen shows it under the moves.
-  - `turnOver(cardAt:)` runs when a card is clicked. After the second card of a move, it runs `foundPair()` if the two cards match, or `missedPair()` if they do not. Those two functions do nothing yet.
-  - `startOver()` runs when **Start Over** is clicked.
+  - `turnOver(cardAt:)` runs when a card is clicked. After the second card of a move, it runs `foundPair()` if the two cards match, or `missedPair()` if they do not. 
+  -  `startOver()` runs when **Start Over** is clicked.
 - **Card.swift** describes one card. A `Card` remembers its `picture`, whether it is face up (`isFaceUp`), and whether it has been matched (`isMatched`).
 - **CardView.swift** draws one card and makes it spin over.
 - **MemoryMatchApp.swift** starts the app.

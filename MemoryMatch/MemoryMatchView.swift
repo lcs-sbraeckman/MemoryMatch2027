@@ -14,8 +14,6 @@
 //  The cards are a list of Card. Each Card remembers whether it is matched.
 //
 //  WHAT IT DOES NOT DO YET
-//  The game does not show how many cards are matched.
-//  The game never says that it is over, even when every card is matched.
 //  The cards are never shuffled. Each animal is in the same place every game.
 //  There is no best score.
 //
@@ -166,9 +164,23 @@ struct MemoryMatchView: View {
     }
 
     // Runs each time the player turns over two cards that match.
-    // It does nothing yet.
     func foundPair() {
-
+        message = "Cards matched: \(matchedCount(cards: cards)) of \(cards.count)"
+        if matchedCount(cards: cards) == cards.count {
+            message = "You matched every card in \(moves) moves!"
+        }
+    }
+    
+    // Gives back how many cards in the list are matched.
+    // cards is the list of cards to count.
+    func matchedCount(cards: [Card]) -> Int {
+        var count: Int = 0
+        for card in cards {
+            if card.isMatched {
+                count += 1
+            }
+        }
+        return count
     }
 
     // Runs each time the player turns over two cards that do not match.
